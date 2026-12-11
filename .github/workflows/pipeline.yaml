@@ -1,5 +1,5 @@
-name: "${{ github.repository }}"
-on:
+name: Robot Shop CI
+"on":
   push:
     branches:
       - 'master'
