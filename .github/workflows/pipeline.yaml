@@ -5,9 +5,6 @@ on:
       - 'master'
   workflow_dispatch:
 
-env:
-  IMAGE_NAME: 209113728656.dkr.ecr.ap-south-1.amazonaws.com/${{ github.event.repository.name}}
-
 permissions:
   contents: read
   id-token: write
