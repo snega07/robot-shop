@@ -1,5 +1,5 @@
 name: "${{ github.repository }}"
-"on":
+on:
   push:
     branches:
       - 'master'
@@ -33,7 +33,7 @@ jobs:
       contents: read
       id-token: write
     with: 
-      image_name: ${{ env.IMAGE_NAME }}
+      image_name: 209113728656.dkr.ecr.ap-south-1.amazonaws.com/${{ github.event.repository.name}}
       image_tag: ${{ needs.prepare.outputs.short-sha }}
       dockerfile: ./payment/Dockerfile
       aws_region: ap-south-1
