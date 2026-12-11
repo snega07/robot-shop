@@ -1,4 +1,4 @@
-name: Robot Shop CI
+name: Robot Shop Payment service CI
 "on":
   push:
     branches:
