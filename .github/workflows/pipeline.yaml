@@ -37,6 +37,7 @@ jobs:
       image_tag: ${{ needs.prepare.outputs.short-sha }}
       dockerfile: ./payment/Dockerfile
       aws_region: ap-south-1
+      context: ./payment
     secrets:
       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
 
