@@ -20,6 +20,11 @@ jobs:
         run: |
           echo "short-sha=${GITHUB_SHA::8}" >> $GITHUB_OUTPUT
 
+  secret-scan:
+    uses: snega07/github-workflow-commons/.github/workflows/gitleaks.yml@main
+    permissions:
+      contents: read
+
   build:
     uses: snega07/github-workflow-commons/.github/workflows/build-push-ecr.yml@main
     needs: prepare

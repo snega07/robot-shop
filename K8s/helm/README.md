@@ -17,21 +17,21 @@ $ helm install robot-shop --namespace robot-shop .
 
 ## Images
 
-By default the images are pulled from Docker Hub. Setting `image.repo` this can be changed, for example:
+Set `image.repo` to the ECR repository base. The microservice suffix is appended automatically, for example:
 
 ```shell
-$ helm install --set image.repo=eu.gcr.io/acme ...
+$ helm install --set image.repo=209113728656.dkr.ecr.ap-south-1.amazonaws.com/robot-shop ...
 ```
 
-Will pull images from the European Google registry project `acme`.
+For example, the cart image becomes `209113728656.dkr.ecr.ap-south-1.amazonaws.com/robot-shop-cart`.
 
-By default the latest version of the images is pulled. A specific version can be used:
+Set `image.version` to the same 8-character commit SHA used as the CI Docker tag:
 
 ```shell
-$ helm install --set image.version=0.1.2 ...
+$ helm install --set image.version=<commit-sha> ...
 ```
 
-It is recommened to always use the latest version.
+The chart requires `image.version`; `latest` is not used.
 
 ## Pod Security Policy
 
@@ -87,8 +87,8 @@ $ helm install robot-shop --set openshift=true helm
 | eum.key          | null    | string | EUM Access Key |
 | eum.url          | https://eum-eu-west-1.instana.io | url | EUM endpoint URL |
 | image.pullPolicy | IfNotPresent | string | Kubernetes pull policy. One of Always,IfNotPresent, or Never. |
-| image.repo       | robotshop | string | Base docker repository to pull the images from. |
-| image.version    | latest | string | Docker tag to pull. |
+| image.repo       | 209113728656.dkr.ecr.ap-south-1.amazonaws.com/robot-shop | string | ECR repository base before the microservice suffix. |
+| image.version    | required | string | 8-character commit SHA used as the Docker tag. |
 | nodeport         | false | booelan | Whether to expose the services via node port. |
 | openshift        | false | boolean | If OpenShift additional configuration is applied. |
 | payment.gateway  | null | string | External URL end-point to simulate partial/3rd party traces. |
