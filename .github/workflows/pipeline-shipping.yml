@@ -1,0 +1,44 @@
+name: Robot Shop Shipping service CI
+"on":
+  push:
+    branches:
+      - 'master'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      short-sha: ${{ steps.sha.outputs.short-sha }}
+    steps:
+      - name: Get short SHA
+        id: sha
+        run: |
+          echo "short-sha=${GITHUB_SHA::8}" >> $GITHUB_OUTPUT
+
+  build:
+    uses: snega07/github-workflow-commons/.github/workflows/build-push-ecr.yml@main
+    needs: prepare
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-shipping', github.event.repository.name) }}
+      image_tag: ${{ needs.prepare.outputs.short-sha }}
+      dockerfile: ./shipping/Dockerfile
+      aws_region: ap-south-1
+      context: ./shipping
+    secrets:
+      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+
+  show-digest:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show image digest
+        run: |
+          echo "Image digest: ${{ needs.build.outputs.image_digest }}"
