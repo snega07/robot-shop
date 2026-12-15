@@ -1,8 +1,8 @@
 # Registry and repository base for Docker images
-# image.version must be set to the 8-character commit SHA used by CI
+# image.version defaults to latest for linting; CI should override it with the commit SHA
 image:
   repo: 209113728656.dkr.ecr.ap-south-1.amazonaws.com/robot-shop
-  version: ""
+  version: "latest"
   pullPolicy: IfNotPresent
 
 # EUM configuration

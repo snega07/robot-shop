@@ -33,8 +33,8 @@ jobs:
       contents: read
       id-token: write
     with: 
-      image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-mongo', github.event.repository.name) }}
-      image_tag: ${{ needs.prepare.outputs.short-sha }}
+      image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-mongo/{1}', github.event.repository.name, needs.prepare.outputs.short-sha) }}
+      image_tag: latest
       dockerfile: ./mongo/Dockerfile
       aws_region: ap-south-1
       context: ./mongo
