@@ -1,8 +1,8 @@
-# Registry and repository for Docker images
-# Default is docker/robotshop/image:latest
+# Registry and repository base for Docker images
+# image.version defaults to latest for linting; CI should override it with the commit SHA
 image:
-  repo: robotshop
-  version: latest
+  repo: 209113728656.dkr.ecr.ap-south-1.amazonaws.com/robot-shop
+  version: "latest"
   pullPolicy: IfNotPresent
 
 # EUM configuration
