@@ -44,8 +44,21 @@ jobs:
   show-digest:
     needs: build
     runs-on: ubuntu-latest
-
     steps:
       - name: Show image digest
         run: |
           echo "Image digest: ${{ needs.build.outputs.image_digest }}"
+          
+  pre-deployment-check:
+    uses: snega07/github-workflow-commons/.github/workflows/pre-deployment.yml@main
+    needs: build,prepare
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      chart_path: ./cart/helm
+      image_tag: ${{ needs.prepare.outputs.short-sha }}
+      eks_cluster_name: eks-dev-cluster
+      aws_region: ap-south-1
+    secrets:
+      AWS_EKS_ROLE_ARN: ${{ secrets.AWS_EKS_ROLE_ARN }}
