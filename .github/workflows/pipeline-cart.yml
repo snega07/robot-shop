@@ -51,7 +51,7 @@ jobs:
           
   pre-deployment-check:
     uses: snega07/github-workflow-commons/.github/workflows/pre-deployment.yml@main
-    needs: build,prepare
+    needs: [build, prepare]
     permissions:
       contents: read
       id-token: write
