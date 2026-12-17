@@ -28,12 +28,11 @@ jobs:
       
   build:
     uses: snega07/github-workflow-commons/.github/workflows/build-push-ecr.yml@main
-    needs: prepare
     permissions:
       contents: read
       id-token: write
     with: 
-      image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-cart/{1}', github.event.repository.name, needs.prepare.outputs.short-sha) }}
+      image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-cart', github.event.repository.name) }}
       image_tag: latest
       dockerfile: ./cart/Dockerfile
       aws_region: ap-south-1
