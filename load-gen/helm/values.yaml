@@ -1,0 +1,16 @@
+image:
+  repo: 209113728656.dkr.ecr.ap-south-1.amazonaws.com/robot-shop
+  version: "latest"
+  pullPolicy: IfNotPresent
+
+psp:
+  enabled: false
+
+loadGen:
+  host: "http://web:8080/"
+  numClients: 15
+  silent: 1
+  error: 1
+  affinity: {}
+  nodeSelector: {}
+  tolerations: []

@@ -1,0 +1,25 @@
+name: Robot Shop Redis Helm CI
+"on":
+  push:
+    branches:
+      - 'master'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  pre-deployment-check:
+    uses: snega07/github-workflow-commons/.github/workflows/pre-deployment.yml@main
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      chart_path: ./redis/helm
+      image_tag: latest
+      eks_cluster_name: eks-dev-cluster
+      aws_region: ap-south-1
+      namespace: project-robot-shop
+    secrets:
+      AWS_EKS_ROLE_ARN: ${{ secrets.AWS_EKS_ROLE_ARN }}

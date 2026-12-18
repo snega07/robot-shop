@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load
+  labels:
+    service: load
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: load
+  template:
+    metadata:
+      labels:
+        service: load
+    spec:
+      {{ if .Values.psp.enabled }}
+      serviceAccountName: robot-shop
+      {{ end }}
+      containers:
+      - name: load
+        env:
+          - name: HOST
+            value: {{ .Values.loadGen.host | quote }}
+          - name: NUM_CLIENTS
+            value: {{ .Values.loadGen.numClients | quote }}
+          - name: SILENT
+            value: {{ .Values.loadGen.silent | quote }}
+          - name: ERROR
+            value: {{ .Values.loadGen.error | quote }}
+        image: {{ .Values.image.repo }}-load-gen:{{ required "image.version must be set to the commit SHA" .Values.image.version }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        resources:
+          limits:
+            cpu: 200m
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+      restartPolicy: Always
+      {{- with .Values.loadGen.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.loadGen.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.loadGen.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
