@@ -4,11 +4,11 @@
 #     branches:
 #       - 'master'
 #   workflow_dispatch: {}
-#
+
 # permissions:
 #   contents: read
 #   id-token: write
-#
+
 # jobs:
 #   prepare:
 #     runs-on: ubuntu-latest
@@ -19,12 +19,12 @@
 #         id: sha
 #         run: |
 #           echo "short-sha=${GITHUB_SHA::8}" >> $GITHUB_OUTPUT
-#
+
 #   secret-scan:
 #     uses: snega07/github-workflow-commons/.github/workflows/gitleaks.yml@main
 #     permissions:
 #       contents: read
-#
+
 #   build:
 #     uses: snega07/github-workflow-commons/.github/workflows/build-push-ecr.yml@main
 #     needs: prepare
@@ -32,14 +32,14 @@
 #       contents: read
 #       id-token: write
 #     with:
-#       image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-fluentd/{1}', github.event.repository.name, needs.prepare.outputs.short-sha) }}
+#       image_name: ${{ format('209113728656.dkr.ecr.ap-south-1.amazonaws.com/{0}-fluentd', github.event.repository.name) }}
 #       image_tag: latest
 #       dockerfile: ./fluentd/Dockerfile
 #       aws_region: ap-south-1
 #       context: ./fluentd
 #     secrets:
 #       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
-#
+
 #   show-digest:
 #     needs: build
 #     runs-on: ubuntu-latest
