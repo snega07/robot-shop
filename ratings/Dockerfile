@@ -3,8 +3,8 @@
 #
 FROM php:8.2-apache
 
-RUN apt-get update && apt-get install -yqq unzip libzip-dev \
-    && docker-php-ext-install pdo_mysql opcache zip
+RUN apt-get update && apt-get install -yqq unzip libzip-dev libcurl4-openssl-dev \
+    && docker-php-ext-install pdo_mysql opcache zip curl
 
 # Enable AutoProfile for PHP which is currently opt-in beta
 RUN echo "instana.enable_auto_profile=1" > "/usr/local/etc/php/conf.d/zzz-instana-extras.ini"
@@ -18,8 +18,8 @@ WORKDIR /var/www/html
 
 COPY html/ /var/www/html
 
-COPY --from=composer /usr/bin/composer /usr/bin/composer
-RUN composer install
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN composer install --no-interaction --no-progress --prefer-dist
 
 # This is important. Symfony needs write permissions and we
 # dont know the context in which the container will run, i.e.

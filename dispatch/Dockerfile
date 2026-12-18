@@ -1,10 +1,16 @@
-FROM golang:1.17
+FROM golang:1.23-bookworm AS build
 
-WORKDIR /go/src/app
+WORKDIR /src
 
-COPY *.go .
+COPY . .
 
-RUN go mod init dispatch && go mod tidy
-RUN go install
+RUN go mod tidy \
+    && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /dispatch .
 
-CMD dispatch
+FROM debian:12-slim
+
+WORKDIR /
+
+COPY --from=build /dispatch /dispatch
+
+ENTRYPOINT ["/dispatch"]
