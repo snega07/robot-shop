@@ -1,10 +1,10 @@
-FROM golang:1.23-bookworm AS build
+FROM golang:1.24-bookworm AS build
 
 WORKDIR /src
 
 COPY . .
 
-RUN go mod tidy \
+RUN go mod download \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /dispatch .
 
 FROM debian:12-slim
